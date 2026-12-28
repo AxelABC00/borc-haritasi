@@ -39,7 +39,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px 32p
 figure { margin: 22px 0 16px; }
 figcaption { font-size: .875rem; color: var(--soluk); margin-bottom: 6px; }
 #grafik { display: block; width: 100%; height: 210px; overflow: visible; touch-action: pan-y; }
-#grafik text { font-size: 12px; fill: var(--soluk); }
+#grafik text { font-size: 12px; fill: var(--soluk); paint-order: stroke; stroke: var(--kagit); stroke-width: 5px; stroke-linejoin: round; }
 #grafik text.ad { font-weight: 700; fill: var(--yazi); }
 #indir { width: 100%; background: var(--koyu); border-color: var(--koyu); color: #fff; }
 #liste { grid-column: 1 / -1; margin-top: 20px; }

@@ -81,6 +81,7 @@ function grafik() {
     const t = el('text', { x: w - a.r + 6, y: son[n] + 4, class: one ? 'ad' : '' }, G); t.textContent = ad(i);
     const v = deger(k, i); if (v != null) el('circle', { cx: X(d.t), cy: Y(v), r: 4.5, fill: one ? 'var(--koyu)' : 'oklch(.68 .01 var(--ton))', stroke: 'var(--kagit)', 'stroke-width': 2 }, G);
   });
+  G.append(...G.querySelectorAll('text'));   // labels stay above the lines
   olcek.cizgi = el('line', { y1: a.u, y2: h - a.b, stroke: 'var(--soluk)', visibility: 'hidden' }, G);
   G.setAttribute('aria-label', `${y().ad[k]}: ${seri.map((i) => `${ad(i)} ${para(deger(k, i, 0))} → ${para(deger(k, i, N - 1))}`).join('; ')}`);
 }
