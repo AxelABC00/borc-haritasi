@@ -4,7 +4,7 @@
 
 **[Haritayı aç →](https://axelabc00.github.io/borc-haritasi/)**
 
-[![Türkiye haritası: Eylül 2026'da kişi başına kart borcu, Ankara seçili](docs/ekran.jpg)](https://axelabc00.github.io/borc-haritasi/)
+[![Hareketli harita: kişi başına kart borcu 2018 sonundan Eylül 2026'ya koyulaşıyor, ardından ödenmeyen kredilerin payı görünüyor](docs/harita-tr.gif)](https://axelabc00.github.io/borc-haritasi/)
 
 Türkiye'nin 81 ilinde kişi başına düşen kart borcunu, krediyi, birikimi ve altın hesabını Mart 2009'dan bugüne gösteren harita. Bütün tutarlar bugünün parasıyladır, yani 2010 ile bugünü doğrudan karşılaştırabilirsin.
 
@@ -54,6 +54,8 @@ Kaynaklar: [BDDK FinTürk](https://www.bddk.org.tr/BultenFinturk), TÜİK tüket
 # What 81 provinces owe
 
 **[Open the map →](https://axelabc00.github.io/borc-haritasi/?dil=en)**
+
+[![Animated map: card debt per person darkens from late 2018 to September 2026, then the share of unpaid loans appears](docs/harita-en.gif)](https://axelabc00.github.io/borc-haritasi/?dil=en)
 
 A map of card debt, loans, savings and gold accounts per person in the 81 provinces of Türkiye, every quarter since March 2009. All amounts are in today's money, so 2010 and today can be compared directly.
 
