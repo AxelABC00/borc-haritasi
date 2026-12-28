@@ -33,6 +33,7 @@ Türkiye'nin 81 ilinde kişi başına düşen kart borcunu, krediyi, birikimi ve
 
 - **İl, şubenin ilidir.** Başka ildeki bir şubeyle çalışan kişinin borcu o ilde görünür.
 - **Kişi başı, çocuklar dahil bütün nüfusa bölünmüştür.** Kart sahibi başına borç daha yüksektir.
+- **Yasal takipteki kart borcu haritada yok.** FinTürk bunu il il vermiyor. BDDK'nın aylık bültenine göre Eylül 2026'da Türkiye genelinde 199 milyar TL; haritadaki kart borcu ise 3.541 milyar TL.
 - **2025 nüfusu düzeltildi.** BDDK'nın kişi başı sütunları 2025'in dört çeyreğinde 67,7 milyon kişiye bölünmüş; bu, 15 yaş ve üstü nüfusla örtüşüyor. Öteki yıllarda bütün nüfus kullanılmış. Olduğu gibi alınırsa kişi başı borç 2026 başında birdenbire düşmüş görünür. Burada 2025 için de bütün nüfus kullanılıyor; il dağılımı 2024 ile 2026'nın ortalamasıdır.
 - **Harita Mart 2009'dan başlar.** Daha eski çeyreklerde kart borcunun yüzde 99'a varan bölümü İstanbul'da görünüyor, çünkü borç bankanın genel merkezinin iline yazılmış. İstanbul'un payı Eylül 2016'da da bir çeyrekte üçte bir düşüyor; bu ilin eski yıllarını okurken bunu hesaba kat. Eski çeyrekler CSV dosyasında duruyor.
 - BDDK son çeyrekleri sonradan düzeltebilir. Bu yüzden son dört çeyrek her güncellemede yeniden okunur.
@@ -67,6 +68,7 @@ Choose a province to see its rank and its history against the country, play the 
 
 - The province is that of the bank branch, not of the customer's home.
 - Per person means the whole population, children included.
+- Card debt in legal follow-up is not on the map, because FinTürk does not publish it by province. BDDK's monthly bulletin puts it at ₺199 billion for the whole country in September 2026, next to the ₺3,541 billion of card debt shown here.
 - BDDK's own per-person columns for 2025 are divided by 67.7 million people, which matches the population aged 15 and over; other years use the whole population. Taken as they are, debt per person seems to drop suddenly in early 2026. This map uses the whole population for 2025 too, with the provinces' shares taken as the mean of 2024 and 2026.
 - The map starts in March 2009. In earlier quarters up to 99% of card debt was booked in İstanbul, the province of the banks' head offices. İstanbul's share also falls by a third in one quarter, September 2016. The older quarters are in the CSV file.
 - BDDK may revise recent quarters, so the last four are read again at every update.
