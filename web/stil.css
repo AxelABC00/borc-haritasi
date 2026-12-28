@@ -15,6 +15,9 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px 32p
 #olculer button { text-align: left; line-height: 1.25; padding: 12px 14px 12px 22px; position: relative; overflow: hidden; }
 #olculer button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: oklch(.55 var(--d) var(--h)); }
 #olculer button[aria-pressed=true] { background: oklch(.40 var(--d) var(--h)); border-color: oklch(.40 var(--d) var(--h)); color: #fff; }
+#yas { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#yas input { width: 20px; height: 20px; margin: 0; accent-color: var(--koyu); cursor: pointer; }
+#yas.bos { visibility: hidden; }
 #harita { display: block; width: 100%; height: auto; overflow: visible; }
 #harita path { stroke: var(--kagit); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .25s; outline: none; }
 #harita path.hale { fill: none; stroke: #fff; stroke-width: 7; pointer-events: none; }

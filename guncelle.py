@@ -8,9 +8,11 @@ import csv, json, re, ssl, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).parent
-CSV, TUFE, WEB = KOK / "veri/finturk.csv", KOK / "veri/tufe.csv", KOK / "web/veri.json"
+CSV, TUFE, NUFUS, WEB = (KOK / y for y in ("veri/finturk.csv", "veri/tufe.csv", "veri/nufus.csv", "web/veri.json"))
 BDDK = "https://www.bddk.org.tr/BultenFinturk"
 OECD = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES{}/TUR.M.N.CPI.IX._T.N._Z?startPeriod={}"
+EUROSTAT = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_pjanaggr3?format=JSON&lang=en"
+            "&sex=T&unit=NR&geoLevel=nuts3&age=TOTAL&age=Y_LT15&sinceTimePeriod=2008")
 SEKTOR = 10001
 UA = {"User-Agent": "Mozilla/5.0 (compatible; open-data-script)"}
 # bddk.org.tr leaves out its intermediate certificate, which stops Python on Linux; the check itself stays on
@@ -140,30 +142,66 @@ def oku_tufe():
         return {r["ay"]: float(r["tufe_2015_100"]) for r in csv.DictReader(f)}
 
 
+def coz_eurostat(j):
+    """Eurostat's answer -> {year: {plate: (population, under 15)}} for the 81 provinces, on 1 January"""
+    ad = {k: list(b["category"]["index"]) for k, b in j["dimension"].items()}
+    etiket, tum = j["dimension"]["geo"]["category"]["label"], {}
+    for n, v in j["value"].items():
+        n, yer = int(n), {}
+        for k, boy in zip(reversed(j["id"]), reversed(j["size"])):
+            n, i = divmod(n, boy)
+            yer[k] = ad[k][i]
+        if yer["geo"].startswith("TR"):
+            tum.setdefault(int(yer["time"]), {}).setdefault(PLAKA[buyuk(etiket[yer["geo"]])], {})[yer["age"]] = v
+    return {y: {p: (s["TOTAL"], s["Y_LT15"]) for p, s in il.items()} for y, il in tum.items()}
+
+
+def nufus_guncelle():
+    tum = coz_eurostat(json.loads(getir(EUROSTAT)))
+    for y, il in tum.items():
+        if sorted(il) != list(range(1, 82)):
+            raise SystemExit(f"Eurostat {y}: 81 il yerine {len(il)} il var")
+    with NUFUS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["yil", "plaka", "il", "nufus", "on_bes_alti"])
+        w.writerows([y, p, ILLER[p - 1], *tum[y][p]] for y in sorted(tum) for p in range(1, 82))
+
+
+def oku_nufus():
+    tum = {}
+    with NUFUS.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            tum.setdefault(int(r["yil"]), {})[int(r["plaka"])] = (int(r["nufus"]), int(r["on_bes_alti"]))
+    return tum
+
+
 def bddk_nufusu(s):
     """The population BDDK divided by, from its own per-person column."""
     return s["NakdiKrediler"] * 1000 / s["KisiBasiNakdiKredi"]
 
 
-# In 2025 BDDK divided by 67.7 million people, the size of the population aged 15 and over, and in every other year by
-# the whole population. For that year each province gets the mean of the years around it, scaled to TurkStat's total.
-RESMI_TOPLAM = {2025: 85_664_944}
+def nufuslar(tum, resmi):
+    """quarter -> 81 populations, whole population in every year.
 
-
-def nufuslar(tum):
-    """quarter -> 81 populations, whole population in every year"""
+    BDDK divides by the population of 1 January, but in 2025 it left out everyone under 15. So the official count is used
+    wherever it exists, and BDDK's own number only for a year Eurostat has not published yet.
+    """
     don = sorted(tum, key=sira)
-    n = {d: [bddk_nufusu(tum[d][p]) for p in range(1, 82)] for d in don}
+    n = {}
     for d in don:
-        yil, ay = sira(d)
-        if yil in RESMI_TOPLAM:
-            once, sonra = n[f"{yil - 1}-12"], n[f"{yil + 1}-3"]
-            orta = [(a + b) / 2 for a, b in zip(once, sonra)]
-            n[d] = [x * RESMI_TOPLAM[yil] / sum(orta) for x in orta]
+        yil = resmi.get(sira(d)[0])
+        n[d] = [yil[p][0] if yil else bddk_nufusu(tum[d][p]) for p in range(1, 82)]
     for a, b in zip(don, don[1:]):
         if abs(sum(n[b]) / sum(n[a]) - 1) > .03:
             raise SystemExit(f"{b}: nüfus bir çeyrekte yüzde 3'ten çok değişti, BDDK başka bir nüfus kullanmış olabilir")
     return n
+
+
+def yetiskin_payi(yil, resmi):
+    """Share of people aged 15 and over: the country first, then 81 provinces. A year without a count takes the last one."""
+    il = resmi[max(y for y in resmi if y <= yil)]
+    ulke = [sum(il[p][i] for p in il) for i in (0, 1)]
+    return [round(1 - cocuk / kisi, 5) for kisi, cocuk in [ulke, *(il[p] for p in range(1, 82))]]
 
 
 def olcu(s, n):
@@ -181,8 +219,8 @@ def olcu(s, n):
 
 
 def kur():
-    tum, tufe = oku_csv(), oku_tufe()
-    don, nufus = [d for d in sorted(tum, key=sira) if sira(d) >= HARITA_BASI], nufuslar(tum)
+    tum, tufe, resmi = oku_csv(), oku_tufe(), oku_nufus()
+    don, nufus = [d for d in sorted(tum, key=sira) if sira(d) >= HARITA_BASI], nufuslar(tum, resmi)
     ay = lambda d: "{}-{:02d}".format(*sira(d))
     son = tufe[ay(don[-1])]
     olc = {k: [] for k in ("kart", "borc", "takip", "birikim", "altin")}
@@ -198,7 +236,7 @@ def kur():
             for k, v in olcu(s, m).items():
                 olc[k][-1].append(None if v is None else round(v, 2) if k == "takip" else round(v * carp))
     WEB.write_text(json.dumps({"donem": [ay(d) for d in don], "il": ILLER, "carpan": [round(son / tufe[ay(d)], 4) for d in don],
-                               "olcu": olc}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                               "yetiskin": {y: yetiskin_payi(y, resmi) for y in sorted({sira(d)[0] for d in don})}, "olcu": olc}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(don)} çeyrek ({ay(don[0])} – {ay(don[-1])}), web/veri.json {WEB.stat().st_size // 1024} KB")
 
 
@@ -213,6 +251,7 @@ def main():
                 print(d, "okundu", flush=True)
         yaz_csv(tum)
         tufe_guncelle()
+        nufus_guncelle()
     kur()
 
 
