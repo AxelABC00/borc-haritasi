@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>81 ilin borcu</title>
+<meta name="description" content="Türkiye'de kişi başı kart borcu, kredi, birikim ve altın hesabı: 81 il, 2009'dan bugüne, bugünün parasıyla.">
+<meta property="og:title" content="81 ilin borcu">
+<meta property="og:description" content="İlini seç: kişi başı kart borcu, ödenmeyen kredi, birikim ve altın hesabı, bugünün parasıyla.">
+<meta property="og:image" content="https://axelabc00.github.io/borc-haritasi/onizleme.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='7' width='32' height='18' rx='2' fill='%23713a7c'/><circle cx='16' cy='16' r='5' fill='%23f6e9f8'/></svg>">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1 data-t="baslik"></h1>
+  <p data-t="alt"></p>
+  <button id="dil" type="button"></button>
+</header>
+<main>
+  <div id="olculer" role="group"></div>
+  <section id="harita-bolum">
+    <svg id="harita" role="group"></svg>
+    <div id="gosterge"></div>
+    <div id="zaman">
+      <button id="oynat" type="button"></button>
+      <input id="kaydir" type="range" min="0" step="1">
+      <output id="donem" for="kaydir"></output>
+    </div>
+  </section>
+  <section id="kart" aria-live="polite">
+    <label><span data-t="sec"></span><select id="il"></select></label>
+    <p id="buyuk"></p>
+    <p id="aciklama"></p>
+    <p id="sira"></p>
+    <figure><figcaption id="grafik-ad"></figcaption><svg id="grafik" role="img"></svg></figure>
+    <button id="indir" type="button"></button>
+  </section>
+  <section id="liste">
+    <h2 id="liste-ad"></h2>
+    <div class="kay"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>
+  <p data-t="kaynak"></p>
+  <p><a href="https://github.com/AxelABC00/borc-haritasi" data-t="kod"></a> <a href="https://github.com/AxelABC00/borc-haritasi/raw/main/veri/finturk.csv" data-t="csv"></a></p>
+</footer>
+<div id="ipucu" hidden></div>
+<script type="module" src="harita.js"></script>
+</body>
+</html>
