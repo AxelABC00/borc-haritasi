@@ -32,9 +32,9 @@ Türkiye'nin 81 ilinde kişi başına düşen kart borcunu, krediyi, birikimi ve
 ## Bilmen gerekenler
 
 - **İl, şubenin ilidir.** Başka ildeki bir şubeyle çalışan kişinin borcu o ilde görünür.
-- **Kişi başı, çocuklar dahil bütün nüfusa bölünmüştür.** Kart sahibi başına borç daha yüksektir.
+- **Kişi başı, çocuklar dahil bütün nüfusa bölünmüştür.** "15 yaşından küçükleri sayma" kutusu çocukları dışarıda bırakır. Genç illerde fark büyük: Şanlıurfa'nın yüzde 37'si 15 yaşından küçük; kart borcu 20.282 TL yerine 32.366 TL, sırası 72 yerine 65 olur. 2026'nın yaş dağılımı henüz yayımlanmadığı için 2025'inki kullanılıyor.
 - **Yasal takipteki kart borcu haritada yok.** FinTürk bunu il il vermiyor. BDDK'nın aylık bültenine göre Eylül 2026'da Türkiye genelinde 199 milyar TL; haritadaki kart borcu ise 3.541 milyar TL.
-- **2025 nüfusu düzeltildi.** BDDK'nın kişi başı sütunları 2025'in dört çeyreğinde 67,7 milyon kişiye bölünmüş; bu, 15 yaş ve üstü nüfusla örtüşüyor. Öteki yıllarda bütün nüfus kullanılmış. Olduğu gibi alınırsa kişi başı borç 2026 başında birdenbire düşmüş görünür. Burada 2025 için de bütün nüfus kullanılıyor; il dağılımı 2024 ile 2026'nın ortalamasıdır.
+- **2025 nüfusu düzeltildi.** BDDK'nın kişi başı sütunları 2025'in dört çeyreğinde yalnız 15 yaş ve üstüne bölünmüş; sayı 81 ilin hepsinde Eurostat'takiyle aynı. Öteki yıllarda bütün nüfus kullanılmış. Olduğu gibi alınırsa kişi başı borç 2026 başında birdenbire düşmüş görünür. Burada her yıl için resmî nüfus kullanılıyor ([veri/nufus.csv](veri/nufus.csv)).
 - **Harita Mart 2009'dan başlar.** Daha eski çeyreklerde kart borcunun yüzde 99'a varan bölümü İstanbul'da görünüyor, çünkü borç bankanın genel merkezinin iline yazılmış. İstanbul'un payı Eylül 2016'da da bir çeyrekte üçte bir düşüyor; bu ilin eski yıllarını okurken bunu hesaba kat. Eski çeyrekler CSV dosyasında duruyor.
 - BDDK son çeyrekleri sonradan düzeltebilir. Bu yüzden son dört çeyrek her güncellemede yeniden okunur.
 
@@ -48,7 +48,7 @@ python -m unittest tests.test_guncelle   # denetimler
 python -m http.server -d web             # http://localhost:8000
 ```
 
-Kaynaklar: [BDDK FinTürk](https://www.bddk.org.tr/BultenFinturk), TÜİK tüketici fiyat endeksi ([OECD](https://data-explorer.oecd.org) üzerinden), il sınırları [Natural Earth](https://www.naturalearthdata.com). Kod MIT lisanslıdır. BDDK'nın resmî bir yayını değildir.
+Kaynaklar: [BDDK FinTürk](https://www.bddk.org.tr/BultenFinturk), TÜİK tüketici fiyat endeksi ([OECD](https://data-explorer.oecd.org) üzerinden), il nüfusu ve yaşlar [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3), il sınırları [Natural Earth](https://www.naturalearthdata.com). Kod MIT lisanslıdır. BDDK'nın resmî bir yayını değildir.
 
 ---
 
@@ -67,10 +67,10 @@ Choose a province to see its rank and its history against the country, play the 
 **Good to know**
 
 - The province is that of the bank branch, not of the customer's home.
-- Per person means the whole population, children included.
+- Per person means the whole population, children included. Tick "Leave out children under 15" to change that. It matters in young provinces: 37% of Şanlıurfa is under 15, so its card debt goes from ₺20,282 to ₺32,366 and its rank from 72 to 65. Ages for 2026 are not published yet, so those of 2025 are used.
 - Card debt in legal follow-up is not on the map, because FinTürk does not publish it by province. BDDK's monthly bulletin puts it at ₺199 billion for the whole country in September 2026, next to the ₺3,541 billion of card debt shown here.
-- BDDK's own per-person columns for 2025 are divided by 67.7 million people, which matches the population aged 15 and over; other years use the whole population. Taken as they are, debt per person seems to drop suddenly in early 2026. This map uses the whole population for 2025 too, with the provinces' shares taken as the mean of 2024 and 2026.
+- BDDK's own per-person columns for 2025 are divided by people aged 15 and over only; the number equals Eurostat's in all 81 provinces. Other years use the whole population. Taken as they are, debt per person seems to drop suddenly in early 2026. This map uses the official population in every year ([veri/nufus.csv](veri/nufus.csv)).
 - The map starts in March 2009. In earlier quarters up to 99% of card debt was booked in İstanbul, the province of the banks' head offices. İstanbul's share also falls by a third in one quarter, September 2016. The older quarters are in the CSV file.
 - BDDK may revise recent quarters, so the last four are read again at every update.
 
-Run it with `python guncelle.py`; no packages needed. Sources: [BDDK FinTürk](https://www.bddk.org.tr/BultenFinturk), TurkStat consumer prices through the [OECD](https://data-explorer.oecd.org), borders from [Natural Earth](https://www.naturalearthdata.com). MIT licence. Not an official BDDK publication.
+Run it with `python guncelle.py`; no packages needed. Sources: [BDDK FinTürk](https://www.bddk.org.tr/BultenFinturk), TurkStat consumer prices through the [OECD](https://data-explorer.oecd.org), population and ages from [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3), borders from [Natural Earth](https://www.naturalearthdata.com). MIT licence. Not an official BDDK publication.

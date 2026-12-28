@@ -11,7 +11,7 @@ class Veri(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tum, cls.web = g.oku_csv(), json.loads(g.WEB.read_text(encoding="utf-8"))
-        cls.don = sorted(cls.tum, key=g.sira)
+        cls.don, cls.resmi = sorted(cls.tum, key=g.sira), g.oku_nufus()
 
     def test_her_ceyrek_ve_her_il_var(self):
         for a, b in zip(self.don, self.don[1:]):
@@ -31,16 +31,29 @@ class Veri(unittest.TestCase):
                 s = self.tum[d][p]
                 self.assertAlmostEqual(g.bddk_nufusu(s) / (s["SubeSayisi"] * s["SubeyeDusenNufus"]), 1, delta=.001, msg=f"{d} {p}")
 
+    def test_bddk_2025_disinda_resmi_nufusu_kullanmis(self):
+        for d in self.don:
+            yil = g.sira(d)[0]
+            for p, (kisi, cocuk) in self.resmi.get(yil, {}).items():
+                self.assertAlmostEqual(g.bddk_nufusu(self.tum[d][p]) / (kisi - cocuk if yil == 2025 else kisi), 1, places=5, msg=f"{d} {p}")
+
     def test_2025_nufusu_butun_nufus(self):
-        self.assertLess(sum(g.bddk_nufusu(self.tum["2025-12"][p]) for p in range(1, 82)), 68e6)
-        self.assertAlmostEqual(sum(g.nufuslar(self.tum)["2025-12"]), 85_664_944, delta=1)
+        self.assertEqual(sum(g.nufuslar(self.tum, self.resmi)["2025-12"]), 85_664_944)
+
+    def test_yetiskin_payi(self):
+        self.assertEqual(sorted(self.web["yetiskin"]), sorted({d[:4] for d in self.web["donem"]}))
+        for y, pay in self.web["yetiskin"].items():
+            self.assertEqual(len(pay), 82, y)
+            self.assertTrue(all(.45 < x < .95 for x in pay), y)
+        kisi, cocuk = self.resmi[2025][63]
+        self.assertAlmostEqual(self.web["yetiskin"]["2025"][63], (kisi - cocuk) / kisi, places=5)
 
     def test_bilinmeyen_nufus_sicramasi_durdurur(self):
         bozuk = {d: {p: dict(s) for p, s in self.tum[d].items()} for d in self.don}
         for p in range(1, 82):
             bozuk["2026-9"][p]["KisiBasiNakdiKredi"] *= 1.2
         with self.assertRaises(SystemExit):
-            g.nufuslar(bozuk)
+            g.nufuslar(bozuk, {y: il for y, il in self.resmi.items() if y < 2026})
 
     def test_web_verisi_csv_ile_ayni(self):
         self.assertEqual(len(self.web["donem"]), len([d for d in self.don if g.sira(d) >= g.HARITA_BASI]))
