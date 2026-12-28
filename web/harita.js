@@ -14,7 +14,7 @@ const YAZI = {
     ad: { kart: 'Kart borcu', borc: 'Toplam bireysel borç', takip: 'Ödenmeyen kredi', birikim: 'Birikim', altin: 'Altın hesabı' },
     acik: { kart: 'kişi başına kredi kartı borcu', borc: 'kişi başına kredi, ek hesap ve kart borcu', takip: 'ihtiyaç kredisi ve ek hesap borcunun yasal takibe düşen payı', birikim: 'kişi başına bankadaki birikim', altin: 'kişi başına bankadaki altın hesabı' },
     sira: (n, y) => `81 il içinde ${n}. sırada (en yüksekten). Türkiye: ${y}.`, tek: 'Haritadan ya da listeden bir il seç.', zaman: (a, k) => `${k}, ${a}`, bugun: (d) => `${d} fiyatlarıyla`,
-    liste: (d) => `Bütün iller, ${d}`, il: 'İl', kaynak: (d) => `Kaynak: BDDK FinTürk (${d}); fiyatlar TÜİK’in tüketici fiyat endeksiyle (OECD üzerinden) bugüne taşındı. İl, kredinin veya hesabın bulunduğu şubenin ilidir. Kişi sayısı çocuklar dahil bütün nüfustur.`,
+    liste: (d) => `Bütün iller, ${d}`, il: 'İl', kaynak: (d) => `Kaynak: BDDK FinTürk (${d}); fiyatlar TÜİK’in tüketici fiyat endeksiyle (OECD üzerinden) bugüne taşındı. İl, kredinin veya hesabın bulunduğu şubenin ilidir. Kişi sayısı çocuklar dahil bütün nüfustur. Yasal takipteki kart borcu bu veride yok.`,
     ay: ['Oca', 'Şub', 'Mart', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eylül', 'Eki', 'Kas', 'Aralık'], dosya: 'borc-haritasi',
   },
   en: {
@@ -23,7 +23,7 @@ const YAZI = {
     ad: { kart: 'Card debt', borc: 'All personal debt', takip: 'Unpaid loans', birikim: 'Savings', altin: 'Gold accounts' },
     acik: { kart: 'credit card debt per person', borc: 'loans, overdrafts and card debt per person', takip: 'of personal loans and overdrafts are in legal follow-up', birikim: 'bank savings per person', altin: 'in bank gold accounts per person' },
     sira: (n, y) => `Number ${n} of 81 provinces (highest first). Türkiye: ${y}.`, tek: 'Choose a province on the map or in the list.', zaman: (a, k) => `${k}, ${a}`, bugun: (d) => `in ${d} prices`,
-    liste: (d) => `All provinces, ${d}`, il: 'Province', kaynak: (d) => `Source: BDDK FinTürk (${d}); amounts were brought to today’s prices with TurkStat’s consumer price index (through the OECD). The province is that of the bank branch. Per person means the whole population, children included.`,
+    liste: (d) => `All provinces, ${d}`, il: 'Province', kaynak: (d) => `Source: BDDK FinTürk (${d}); amounts were brought to today’s prices with TurkStat’s consumer price index (through the OECD). The province is that of the bank branch. Per person means the whole population, children included. Card debt in legal follow-up is not in this data.`,
     ay: ['Jan', 'Feb', 'March', 'Apr', 'May', 'June', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'], dosya: 'debt-map',
   },
 };
