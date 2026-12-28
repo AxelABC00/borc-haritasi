@@ -4,7 +4,7 @@
   python guncelle.py --kur    only build from veri/finturk.csv
 Standard library only.
 """
-import csv, json, re, sys, time, urllib.parse, urllib.request
+import csv, json, re, ssl, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).parent
@@ -13,6 +13,9 @@ BDDK = "https://www.bddk.org.tr/BultenFinturk"
 OECD = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES{}/TUR.M.N.CPI.IX._T.N._Z?startPeriod={}"
 SEKTOR = 10001
 UA = {"User-Agent": "Mozilla/5.0 (compatible; open-data-script)"}
+# bddk.org.tr leaves out its intermediate certificate, which stops Python on Linux; the check itself stays on
+TLS = ssl.create_default_context()
+TLS.load_verify_locations(KOK / "bddk-ara-sertifika.pem")
 
 # table number -> columns kept
 TABLOLAR = {
@@ -46,7 +49,7 @@ def getir(url, veri=None, baslik=None):
     for deneme in range(4):
         try:
             q = urllib.request.Request(url, veri, UA | (baslik or {}))
-            with urllib.request.urlopen(q, timeout=40) as c:
+            with urllib.request.urlopen(q, timeout=40, context=TLS) as c:
                 return c.read().decode("utf-8")
         except OSError:
             if deneme == 3:
